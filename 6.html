@@ -324,6 +324,22 @@ body.ttson #dbody,body.ttson #ol{padding-bottom:70px}
 #selinfo{flex:0 0 auto;font-size:12.5px;padding:0 3px;white-space:nowrap}
 #fab{bottom:calc(14px + var(--sab))}
 @media(min-width:700px){#selbar,#ttsbar{justify-content:center}#selbar button{flex:0 0 auto;padding:0 14px}#ttsbar #ttsl{flex:0 0 120px}}
+
+.qa{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.qa .dh span,.qa .extra{font-family:inherit}
+.qa details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0;padding:0 13px}
+.qa summary{list-style:none;cursor:pointer;padding:12px 0;line-height:1.7;font-weight:600;padding-left:1.35em;text-indent:-1.35em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.qa summary i{display:block;text-indent:0;font-style:normal;font-size:.86em;color:var(--acc);margin-top:4px}
+.qa summary i::after{content:"답안 보기 ▾"}.qa details[open] summary i::after{content:"답안 접기 ▴"}
+.qa .ld{background:var(--hl);border-radius:10px;padding:10px 12px;font-weight:700;line-height:1.7;margin:0 0 10px}
+.qa .pt{border-top:1px solid var(--line);padding:9px 0;line-height:1.7}
+.qa .pt b{display:block;color:var(--acc);font-size:.9em}
+.qa .pt button{min-height:30px;padding:0 9px;margin:0 0 0 6px;font-size:12.5px;color:var(--mut);vertical-align:middle;white-space:nowrap}
+.qa .ex{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:4px 0 10px;line-height:1.75;white-space:pre-line}
+.qa .ex b{display:block;color:var(--acc);font-size:.9em}
+.qa .mbtn{margin:8px 0 12px}
 </style></head><body>
 <div id="load">불러오는 중…</div>
 <div id="bar">
@@ -557,8 +573,19 @@ function renderDay(di){const D=DAYS[di];if(!D)return;LS.set('day',di);curDayIdx=
  let d=LS.get('day');if(d==null){const wd=new Date().getDay();d=Math.max(0,DAYS.findIndex(D=>D.day===(wd===0?1:wd)));}if(DAYS.length)renderDay(Math.min(+d||0,DAYS.length-1));})();
 
 // ---------- 찬송 · 신언 ----------
+const QT="연구 문제",QN="답안은 이 말씀의 개요와 녹취록을 바탕으로 정리한 참고용입니다. 훈련의 공식 답안은 아닙니다.",QA=[{"q": "고린도후서 5장 17절과 갈라디아서 6장 15절은 믿는 이가 새 창조물이 되는 것을 어떻게 계시하는지 설명해 보십시오.", "a": "고린도후서 5장 17절은 새 창조물이 되는 길이 ‘그리스도 안에’ 있는 것임을, 갈라디아서 6장 15절은 하나님께 중요한 것이 새 창조물뿐임을 계시한다.", "p": [["되는 길", "누구든지 그리스도 안에 있으면 새 창조물이다. 신분이나 총명함이 아니라 그리스도와의 유기적인 연결로 된다.", 869], ["그리스도 안에", "그리스도 안에 있다는 것은 생명과 본성에서 그분과 하나 되는 것이며, 이것은 믿음으로 말미암는다.", 2313], ["중요한 것", "할례나 무할례는 아무것도 아니다. 온 우주에서 중요한 것은 새 창조물뿐이며, 옛 창조물은 새 창조물을 위해 있다.", 481], ["사실", "새 창조물이 되었다는 것은 은유가 아니라 분명하고도 참된 사실이다.", 1928], ["체험", "체험에서는 여전히 새 창조물이 되어 가는 과정에 있다. 속사람이 나날이 새로워지고 있다.", 1401]], "r": [["고후 5:17", 0], ", ", ["갈 6:15", 2], ", ", ["고후 4:16", 1]]}, {"q": "그리스도께서 어떻게 옛 창조물을 종결하시고 새 창조물을 산출하셨는지 설명해 보십시오.", "a": "십자가에서의 모든 것을 포함한 죽음으로 옛 창조물을 종결하셨고, 부활 안에서 생명 주시는 영이 되시어 새 창조물을 발아시키셨다.", "p": [["종결", "그리스도는 모든 창조물 가운데 가장 먼저 나신 분으로서 죽으셨기 때문에, 그분의 죽음이 옛 창조물을 종결하였다.", 3214], ["비유", "성경책을 태우면 그 사이에 끼워 둔 것도 함께 타 버리는 것과 같다.", 3152], ["함께 장사됨", "하나님께서 보시기에 옛 창조물 전체가 그리스도와 함께 십자가에 못 박히고 장사되었다. 침례는 이것을 선포하는 것이다.", 3261], ["발아", "그리스도는 한 주의 첫날에 살아나시어 새 창조물을 발아시키셨다. 우주가 새로운 시작을 가졌다.", 3332], ["발아시키는 요소", "생명 주시는 영이신 부활하신 그리스도이시다. 옛 창조물이 신성한 생명으로 발아될 때 새 창조물이 된다.", 3463], ["바뀐 중심", "옛 창조물은 혼이 중심이고, 새 창조물은 그 영이 중심이다.", 3539]], "r": [["골 1:15", 28], ", ", ["롬 6:4", 22], ", ", ["요 20:1", 33], ", ", ["고전 15:45", 32]]}, {"q": "믿는 이들이 어떻게 새 창조물이 되는 과정을 체험하는지 설명해 보십시오.", "a": "거듭남으로 시작하여, 파쇄되고 날마다 새로워짐으로 옛 창조물의 영역에서 새 창조물의 영역으로 옮겨진다.", "p": [["시작", "거듭남을 통해 하나님의 생명과 요소를 얻어 새 창조물이 된다.", 3720], ["남은 부분", "영은 거듭났지만 생각과 의지와 감정을 가진 혼은 아직 옛 창조물 안에 있으므로 새롭게 되어야 한다.", 3794], ["새로워짐", "하나님의 항상 새로운 본질이 우리 안으로 분배되어, 낡은 요소를 대치하고 배출하는 것이다. 신진대사와 같다.", 3833], ["환난", "환난은 징계가 아니라 필요이다. 낡은 것이 배출되게 하며, 그때 하나님의 분배도 있다.", 3992], ["연결로 돌아옴", "연결에서 벗어났으면 기다리지 않는다. 주님의 피를 적용하고, 죄를 자백하고, 주님의 이름을 부른다.", 2538], ["도착점", "이 과정을 통해 우리는 새 예루살렘이 된다.", 3933]], "r": [["요 3:5–6", 11], ", ", ["고후 4:16", 1], ", ", ["롬 12:2", 41], ", ", ["딛 3:5", 42], ", ", ["엡 4:22–24", 17]]}, {"q": "믿는 이가 어떻게 옛 창조물을 이길 수 있는지 설명해 보십시오.", "a": "부활 안에서 그리스도의 승천 안에 삶으로써 이긴다.", "p": [["옛 창조물 안의 생활", "물질적인 것들은 옛 창조물의 일부이다. 세상의 물질적인 것들을 갈망한다면 옛 창조물 안에 살고 있는 것이다.", 4085], ["승천 안의 생활", "우리는 부활 안에 있는 새 창조물로서 승천 안에 사는 새사람이어야 한다.", 4105], ["관심하는 것", "보이는 것은 일시적이고 보이지 않는 것은 영원하므로, 보이지 않는 것에 관심한다.", 4121], ["십자가", "자아와 타고난 기질처럼 옛 창조물에 속한 것은 날마다 십자가에서 끝나야 한다.", 1610], ["속사람", "겉사람이 아닌 속사람 안에서 산다. 비결은 주님께서 거하시는 연합된 영이다.", 2580], ["선포", "“나는 새 창조물이다.”라고 믿음을 가질 때까지 선포한다.", 829]], "r": [["엡 2:4–6", 49], ", ", ["고후 4:16", 1], ", ", ["엡 3:16–17상", 20], ", ", ["엡 4:22–24", 17]]}];
 (function(){const p=$('hy');
- {const d=mk('div','hy');const t=mk('div','dh');t.appendChild(mk('span','','연구 문제'));d.appendChild(t);["1. 고린도후서 5장 17절과 갈라디아서 6장 15절은 믿는 이가 새 창조물이 되는 것을 어떻게 계시하는지 설명해 보십시오.", "2. 그리스도께서 어떻게 옛 창조물을 종결하시고 새 창조물을 산출하셨는지 설명해 보십시오.", "3. 믿는 이들이 어떻게 새 창조물이 되는 과정을 체험하는지 설명해 보십시오.", "4. 믿는 이가 어떻게 옛 창조물을 이길 수 있는지 설명해 보십시오."].forEach(q=>{const e=mk('p','',q);e.style.cssText='margin:0 0 14px;line-height:1.75;word-break:keep-all;padding-left:1.3em;text-indent:-1.3em';d.appendChild(e)});p.appendChild(d);}
+ {const d=mk('div','hy qa');const t=mk('div','dh');t.appendChild(mk('span','',QT));const all=mk('button','','답안 모두 펼치기');t.appendChild(all);d.appendChild(t);
+ d.appendChild(mk('div','extra',QN));let on=null;
+ const play=(b,s)=>{if(on===b&&!a.paused){a.pause();return;}on=b;const go=()=>{a.currentTime=s;a.play().catch(()=>{});b.textContent='❚❚ 멈춤';};if(a.readyState)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load();}};
+ a.addEventListener('pause',()=>{if(on){on.textContent=on.dataset.t;on=null;}});
+ const txt=(x,i)=>(i+1)+'. '+x.q+'\n\n'+x.a+'\n\n'+x.p.map(r=>'- '+r[0]+': '+r[1]).join('\n')+(x.s?'\n\n['+x.s[0]+']\n'+x.s[1]:'')+'\n\n구절: '+x.r.map(r=>Array.isArray(r)?r[0]:r).join('')+($('src').checked?'\n\n'+META.short+' '+QT+' (참고 답안)':'');
+ const ds=QA.map((x,i)=>{const e=mk('details'),h=mk('summary');h.appendChild(mk('span','st',(i+1)+'. '+x.q.replace(/”(?=[가-힣])/g,'”⁠')));if(x.n){const c=mk('span','extra',x.n);c.style.cssText='display:block;text-indent:0;font-weight:400';h.appendChild(c);}h.appendChild(mk('i'));e.appendChild(h);
+  e.appendChild(mk('div','ld')).appendChild(mk('span','st',x.a));
+  x.p.forEach(r=>{const l=mk('div','pt');l.appendChild(mk('b','st',r[0]));l.appendChild(mk('span','st',r[1]));const b=mk('button','','▶ '+fmt(r[2]));b.dataset.t=b.textContent;b.setAttribute('aria-label',fmt(r[2])+' 말씀 듣기');b.onclick=()=>play(b,r[2]);l.appendChild(b);e.appendChild(l);});
+  if(x.s){const s=mk('div','ex');s.appendChild(mk('b','',x.s[0]));s.appendChild(mk('span','st',x.s[1]));e.appendChild(s);}
+  e.appendChild(refRow(x.r));const m=mk('div','mbtn'),c=mk('button','','답안 복사'),s=mk('button','','답안 공유');c.onclick=()=>copyText(txt(x,i),'답안을 복사했습니다');s.onclick=()=>shareText(txt(x,i));m.appendChild(c);m.appendChild(s);e.appendChild(m);d.appendChild(e);return e;});
+ all.onclick=()=>{const v=!ds.every(e=>e.open);ds.forEach(e=>e.open=v);};ds.forEach(e=>e.addEventListener('toggle',()=>{all.textContent=ds.every(e=>e.open)?'답안 모두 접기':'답안 모두 펼치기';}));p.appendChild(d);}
  if(HYMN_IMG){const h=mk('div','hy');const hd=mk('div','dh');hd.appendChild(mk('span','',(OUTLINE.week?OUTLINE.week+'주 ':'')+'찬송'));h.appendChild(hd);
   const im=new Image();im.src='data:image/jpeg;base64,'+HYMN_IMG;im.alt='찬송';h.appendChild(im);p.appendChild(h);}
  const hd=mk('div','dh');hd.appendChild(mk('span','',OUTLINE.prophecy||'신언 작성'));p.appendChild(hd);
@@ -600,7 +627,7 @@ function doSearch(){clearMarks();const q=$('q').value.trim();$('qc').textContent
  $('qc').textContent=hits.length?'':'없음';if(hits.length)step(1);}
 function rerunSearch(){if($('q').value.trim())doSearch();}
 function step(dir){if(!hits.length)return;if(hi>=0)hits[hi].classList.remove('cur');hi=(hi+dir+hits.length)%hits.length;
- const h=hits[hi];h.classList.add('cur');$('qc').textContent=(hi+1)+'/'+hits.length;userT=Date.now()+60000;
+ const h=hits[hi];h.classList.add('cur');{const q=h.closest('details');if(q)q.open=true;}$('qc').textContent=(hi+1)+'/'+hits.length;userT=Date.now()+60000;
  scrollTo({top:scrollY+h.getBoundingClientRect().top-barH()-innerHeight*0.2,behavior:'smooth'});}
 $('q').addEventListener('input',doSearch);$('qs').addEventListener('change',doSearch);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();step(e.shiftKey?-1:1);}});
@@ -1182,7 +1209,7 @@ $('gbox').innerHTML=`<h2>사용법</h2>
 <li><b>녹취록</b>: 말씀 전체 녹취. 재생 중인 문단이 노란색으로 표시되고 화면이 따라갑니다</li>
 <li><b>개요</b>: 메시지 개요(Ⅰ·A·1·a). 항목 옆 <span class="k">▶ 시각</span>은 말씀에서 그 항목을 다룬 자리이며, 항목을 누르면 그 자리부터 녹음이 재생됩니다</li>
 
-<li><b>연구 문제·신언</b>: 메시지 끝의 연구 문제와 <b>신언 작성</b> 칸(주된 중점·하위 중점). 적은 내용은 폰에 저장되고 복사·공유할 수 있습니다</li></ul>
+<li><b>연구 문제·신언</b>: 메시지 끝의 연구 문제와 참고 답안(<span class="k">답안 보기</span>), <b>신언 작성</b> 칸(주된 중점·하위 중점). 적은 내용은 폰에 저장되고 복사·공유할 수 있습니다</li></ul>
 <h3>📌 중점정리 (맨 위 <span class="k">정리</span>)</h3><ul>
 <li>핵심 한 줄, <b>말씀의 여정 지도</b>(그림 카드), 대지별 요점, 적용 중점이 있습니다</li>
 <li>여정 지도의 카드나 항목 옆 <span class="k">▶</span>를 누르면 그 부분 녹음으로 이동합니다</li>

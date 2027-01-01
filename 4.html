@@ -324,6 +324,22 @@ body.ttson #dbody,body.ttson #ol{padding-bottom:70px}
 #selinfo{flex:0 0 auto;font-size:12.5px;padding:0 3px;white-space:nowrap}
 #fab{bottom:calc(14px + var(--sab))}
 @media(min-width:700px){#selbar,#ttsbar{justify-content:center}#selbar button{flex:0 0 auto;padding:0 14px}#ttsbar #ttsl{flex:0 0 120px}}
+
+.qa{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.qa .dh span,.qa .extra{font-family:inherit}
+.qa details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0;padding:0 13px}
+.qa summary{list-style:none;cursor:pointer;padding:12px 0;line-height:1.7;font-weight:600;padding-left:1.35em;text-indent:-1.35em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.qa summary i{display:block;text-indent:0;font-style:normal;font-size:.86em;color:var(--acc);margin-top:4px}
+.qa summary i::after{content:"답안 보기 ▾"}.qa details[open] summary i::after{content:"답안 접기 ▴"}
+.qa .ld{background:var(--hl);border-radius:10px;padding:10px 12px;font-weight:700;line-height:1.7;margin:0 0 10px}
+.qa .pt{border-top:1px solid var(--line);padding:9px 0;line-height:1.7}
+.qa .pt b{display:block;color:var(--acc);font-size:.9em}
+.qa .pt button{min-height:30px;padding:0 9px;margin:0 0 0 6px;font-size:12.5px;color:var(--mut);vertical-align:middle;white-space:nowrap}
+.qa .ex{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:4px 0 10px;line-height:1.75;white-space:pre-line}
+.qa .ex b{display:block;color:var(--acc);font-size:.9em}
+.qa .mbtn{margin:8px 0 12px}
 </style></head><body>
 <div id="load">불러오는 중…</div>
 <div id="bar">
@@ -557,8 +573,19 @@ function renderDay(di){const D=DAYS[di];if(!D)return;LS.set('day',di);curDayIdx=
  let d=LS.get('day');if(d==null){const wd=new Date().getDay();d=Math.max(0,DAYS.findIndex(D=>D.day===(wd===0?1:wd)));}if(DAYS.length)renderDay(Math.min(+d||0,DAYS.length-1));})();
 
 // ---------- 찬송 · 신언 ----------
+const QT="연구 문제",QN="답안은 이 말씀의 개요와 녹취록을 바탕으로 정리한 참고용입니다. 훈련의 공식 답안은 아닙니다.",QA=[{"q": "‘하나님의 깊이들’의 의미는 무엇입니까?", "a": "하나님의 깊은 것들을 가리키며, 그것은 우리의 영원한 몫으로서 여러 방면을 가지신 그리스도 자신이다.", "p": [["깊은 것들", "하나님께서 깊은 것으로 여기시는 것들, 곧 피상적이지 않은 것들이다.", 568], ["그리스도", "모든 것을 포함하시고 광대하신 분, 하나님의 비밀이신 그리스도가 참으로 하나님의 깊이들이시다.", 442], ["예비된 것들", "눈으로 본 적도, 귀로 들은 적도, 사람의 마음에 떠오른 적도 없는 것들이다. 하나님은 이것을 그분을 사랑하는 사람들을 위하여 예비하셨다.", 1747], ["아는 길", "아무도 하나님을 연구해서 찾아낼 수 없다. 하나님께서 그 영을 통해 계시하셔야 한다.", 1730], ["체험", "그리스도를 더 체험할수록 하나님의 깊이들을 더 체험하게 된다.", 568]], "r": [["고전 2:9–11", 3], ", ", ["골 2:2–3", 5], ", ", ["욥 11:7", 75]]}, {"q": "그리스도께서 하나님의 경륜의 중심이시고, 하나님 안에 감추어진 비밀스러운 지혜이시라는 것의 의미는 무엇입니까?", "a": "하나님의 계획 전체가 그리스도를 초점으로 하며, 그분은 하나님 안에 감추어져 있다가 우리의 누림을 위해 주어진 하나님의 지혜이시라는 뜻이다.", "p": [["경륜의 중심", "하나님의 깊이들은 비밀스럽고 감추어진 지혜, 곧 하나님의 경륜의 초점이신 그리스도 자신이다.", 951], ["감추어진 지혜", "하나님의 지혜는 그리스도이시고, 그리스도는 감추어진 비밀이시다.", 945], ["미리 정하심", "하나님은 우리의 영광을 위하여 세상이 시작되기 전에 이 지혜를 미리 정하셨다.", 1236], ["우리의 몫", "하나님은 우리가 누리도록 그리스도를 몫으로 주셨다. 그리스도는 우리에게 지혜, 곧 의와 거룩하게 함과 구속이 되셨다.", 779], ["우리의 삶", "그리스도는 우주의 목적이시며 우리 인생의 의미이시다. 이 이상을 볼 때 우리는 지혜롭게 되고, 그리스도를 위해 살게 된다.", 1474]], "r": [["고전 1:24", 0], ", ", ["고전 1:30", 1], ", ", ["고전 2:7", 2], ", ", ["골 1:26–27", 56]]}, {"q": "“그 영은 모든 것, 심지어 하나님의 깊이들까지도 꿰뚫어 보시기 때문입니다.” 이 말씀이 우리 자신에게 의미하는 것은 무엇입니까?", "a": "하나님의 깊이들이신 그리스도를 아는 길은 우리의 생각이 아니라 그 영께 있으므로, 우리는 날마다 우리의 영을 사용해야 한다는 뜻이다.", "p": [["꿰뚫어 보심", "적극적으로 탐구하여 얻는 정확한 지식을 뜻한다. 그 영은 그리스도에 관한 깊이들을 탐구하시고, 우리의 영 안에서 우리에게 보여 주신다.", 2165], ["오직 그 영", "하나님의 영만이 하나님의 깊은 것들을 아신다. 그러므로 그 영이 우리가 얻는 지식의 근원이시다.", 2385], ["생각보다 영", "생각만 사용해서는 그리스도를 분명히 인식할 수 없다. 우리의 영이 생각보다 더 필수적이다.", 2781], ["사랑의 교통", "친밀한 교통 가운데 하나님을 사랑하여 온 존재가 그분과 하나 될 때, 그분은 그리스도의 비밀을 보여 주신다.", 3059], ["날마다", "좋은 느낌이 생길 때까지 기다리지 않고 영을 훈련한다.", 2432], ["조금씩", "그러면 조금씩, 매일매일 그리스도에 관한 더 깊은 것을 보게 된다.", 3429]], "r": [["고전 2:10", 26], ", ", ["고전 2:9–11", 3], ", ", ["고전 6:17", 86], ", ", ["롬 8:4–5", 88]]}];
 (function(){const p=$('hy');
- {const d=mk('div','hy');const t=mk('div','dh');t.appendChild(mk('span','','연구 문제'));d.appendChild(t);["1. 하나님의 깊이들'의 의미는 무엇입니까?", "2. 그리스도께서 하나님의 경륜의 중심이시고, 하나님 안에 감추어진 비밀스러운 지혜이시라는 것의 의미는 무엇입니까?", "3. “그 영은 모든 것, 심지어 하나님의 깊이들까지도 꿰뚫어 보시기 때문입니다.\" 이 말씀이 우리 자신에게 의미하는 것은 무엇입니까?"].forEach(q=>{const e=mk('p','',q);e.style.cssText='margin:0 0 14px;line-height:1.75;word-break:keep-all;padding-left:1.3em;text-indent:-1.3em';d.appendChild(e)});p.appendChild(d);}
+ {const d=mk('div','hy qa');const t=mk('div','dh');t.appendChild(mk('span','',QT));const all=mk('button','','답안 모두 펼치기');t.appendChild(all);d.appendChild(t);
+ d.appendChild(mk('div','extra',QN));let on=null;
+ const play=(b,s)=>{if(on===b&&!a.paused){a.pause();return;}on=b;const go=()=>{a.currentTime=s;a.play().catch(()=>{});b.textContent='❚❚ 멈춤';};if(a.readyState)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load();}};
+ a.addEventListener('pause',()=>{if(on){on.textContent=on.dataset.t;on=null;}});
+ const txt=(x,i)=>(i+1)+'. '+x.q+'\n\n'+x.a+'\n\n'+x.p.map(r=>'- '+r[0]+': '+r[1]).join('\n')+(x.s?'\n\n['+x.s[0]+']\n'+x.s[1]:'')+'\n\n구절: '+x.r.map(r=>Array.isArray(r)?r[0]:r).join('')+($('src').checked?'\n\n'+META.short+' '+QT+' (참고 답안)':'');
+ const ds=QA.map((x,i)=>{const e=mk('details'),h=mk('summary');h.appendChild(mk('span','st',(i+1)+'. '+x.q.replace(/”(?=[가-힣])/g,'”⁠')));if(x.n){const c=mk('span','extra',x.n);c.style.cssText='display:block;text-indent:0;font-weight:400';h.appendChild(c);}h.appendChild(mk('i'));e.appendChild(h);
+  e.appendChild(mk('div','ld')).appendChild(mk('span','st',x.a));
+  x.p.forEach(r=>{const l=mk('div','pt');l.appendChild(mk('b','st',r[0]));l.appendChild(mk('span','st',r[1]));const b=mk('button','','▶ '+fmt(r[2]));b.dataset.t=b.textContent;b.setAttribute('aria-label',fmt(r[2])+' 말씀 듣기');b.onclick=()=>play(b,r[2]);l.appendChild(b);e.appendChild(l);});
+  if(x.s){const s=mk('div','ex');s.appendChild(mk('b','',x.s[0]));s.appendChild(mk('span','st',x.s[1]));e.appendChild(s);}
+  e.appendChild(refRow(x.r));const m=mk('div','mbtn'),c=mk('button','','답안 복사'),s=mk('button','','답안 공유');c.onclick=()=>copyText(txt(x,i),'답안을 복사했습니다');s.onclick=()=>shareText(txt(x,i));m.appendChild(c);m.appendChild(s);e.appendChild(m);d.appendChild(e);return e;});
+ all.onclick=()=>{const v=!ds.every(e=>e.open);ds.forEach(e=>e.open=v);};ds.forEach(e=>e.addEventListener('toggle',()=>{all.textContent=ds.every(e=>e.open)?'답안 모두 접기':'답안 모두 펼치기';}));p.appendChild(d);}
  if(HYMN_IMG){const h=mk('div','hy');const hd=mk('div','dh');hd.appendChild(mk('span','',(OUTLINE.week?OUTLINE.week+'주 ':'')+'찬송'));h.appendChild(hd);
   const im=new Image();im.src='data:image/jpeg;base64,'+HYMN_IMG;im.alt='찬송';h.appendChild(im);p.appendChild(h);}
  const hd=mk('div','dh');hd.appendChild(mk('span','',OUTLINE.prophecy||'신언 작성'));p.appendChild(hd);
@@ -600,7 +627,7 @@ function doSearch(){clearMarks();const q=$('q').value.trim();$('qc').textContent
  $('qc').textContent=hits.length?'':'없음';if(hits.length)step(1);}
 function rerunSearch(){if($('q').value.trim())doSearch();}
 function step(dir){if(!hits.length)return;if(hi>=0)hits[hi].classList.remove('cur');hi=(hi+dir+hits.length)%hits.length;
- const h=hits[hi];h.classList.add('cur');$('qc').textContent=(hi+1)+'/'+hits.length;userT=Date.now()+60000;
+ const h=hits[hi];h.classList.add('cur');{const q=h.closest('details');if(q)q.open=true;}$('qc').textContent=(hi+1)+'/'+hits.length;userT=Date.now()+60000;
  scrollTo({top:scrollY+h.getBoundingClientRect().top-barH()-innerHeight*0.2,behavior:'smooth'});}
 $('q').addEventListener('input',doSearch);$('qs').addEventListener('change',doSearch);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();step(e.shiftKey?-1:1);}});
@@ -1182,7 +1209,7 @@ $('gbox').innerHTML=`<h2>사용법</h2>
 <li><b>녹취록</b>: 말씀 전체 녹취. 재생 중인 문단이 노란색으로 표시되고 화면이 따라갑니다</li>
 <li><b>개요</b>: 메시지 개요(Ⅰ·A·1·a). 항목 옆 <span class="k">▶ 시각</span>은 말씀에서 그 항목을 다룬 자리이며, 항목을 누르면 그 자리부터 녹음이 재생됩니다</li>
 
-<li><b>연구 문제·신언</b>: 메시지 끝의 연구 문제와 <b>신언 작성</b> 칸(주된 중점·하위 중점). 적은 내용은 폰에 저장되고 복사·공유할 수 있습니다</li></ul>
+<li><b>연구 문제·신언</b>: 메시지 끝의 연구 문제와 참고 답안(<span class="k">답안 보기</span>), <b>신언 작성</b> 칸(주된 중점·하위 중점). 적은 내용은 폰에 저장되고 복사·공유할 수 있습니다</li></ul>
 <h3>📌 중점정리 (맨 위 <span class="k">정리</span>)</h3><ul>
 <li>핵심 한 줄, <b>말씀의 여정 지도</b>(그림 카드), 대지별 요점, 적용 중점이 있습니다</li>
 <li>여정 지도의 카드나 항목 옆 <span class="k">▶</span>를 누르면 그 부분 녹음으로 이동합니다</li>
