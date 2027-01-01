@@ -316,28 +316,60 @@ body.selmode #selbar{display:flex}
  #sum .bd li{font-size:16px}
 }
 @media(max-width:430px){#time{white-space:normal!important;overflow:visible!important;font-size:11.5px!important;line-height:1.3!important}}
+
+/* 01-01 얇은 메뉴 */
+#bar{padding:max(0px,env(safe-area-inset-top)) 8px 0}
+#bar .r{gap:4px}
+#prow{padding-top:4px}
+#prow button{min-height:36px;height:36px;min-width:38px;padding:0 6px;font-size:14px}
+#prow #play{min-width:46px;border-radius:18px;font-size:15px}
+#prow #rchip{min-width:46px;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+#prow #sumb{font-size:14.5px;padding:0 6px}
+#thb{display:none}
+#seek{display:block;height:18px}
+#tabs{margin:0 -8px 0;border-top:0;align-items:stretch}
+#tabs button{min-height:36px;height:36px;font-size:14.5px;border-bottom-width:2.5px}
+#tabs #tog{flex:0 0 44px;min-width:44px;color:var(--fg);font-size:17px}
+#panel{border-top:1px solid var(--line)}
+#spd{margin-bottom:6px}
+body.noplay #bar:not(.open) #prow,body.noplay #bar:not(.open) #seek{display:none}
+#ttsbar{left:0;right:0;bottom:0;border:0;border-top:1.5px solid var(--acc);border-radius:0;padding:4px 8px calc(4px + var(--sab));flex-direction:row;align-items:center;gap:4px;box-shadow:0 -2px 8px #0002}
+#ttsbar button{min-width:38px;height:38px;min-height:38px;padding:0;font-size:15px}
+#ttsbar #ttsp{min-width:46px}
+#ttsbar #ttsl{flex:1;min-width:0;text-align:left;padding-left:6px;font-size:13px;color:var(--acc);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+#ttsbar .rt{gap:2px}#ttsbar .rt button{min-width:34px;height:38px}
+#ttsbar #ttsr{min-width:32px;text-align:center}
+#ttsbar #ttsx{margin-left:4px}
+body.ttson #dbody,body.ttson #ol{padding-bottom:70px}
+#selbar{left:0;right:0;bottom:0;transform:none;width:auto;border:0;border-top:1.5px solid var(--sel);border-radius:0;padding:5px 6px calc(5px + var(--sab));flex-wrap:nowrap;gap:4px;box-shadow:0 -2px 8px #0003}
+#selbar button{flex:1 1 auto;min-width:0;min-height:38px;height:38px;padding:0 5px;font-size:13.5px}
+#selinfo{flex:0 0 auto;font-size:12.5px;padding:0 3px;white-space:nowrap}
+#fab{bottom:calc(14px + var(--sab))}
+@media(min-width:700px){#selbar,#ttsbar{justify-content:center}#selbar button{flex:0 0 auto;padding:0 14px}#ttsbar #ttsl{flex:0 0 120px}}
 </style></head><body>
 <div id="load">불러오는 중…</div>
 <div id="bar">
- <div class="r">
+ <div class="r" id="prow">
+  <button id="play" aria-label="설교 재생">▶</button>
   <button id="b10" aria-label="10초 뒤로">⟲10</button>
-  <button id="play">▶</button>
   <button id="f10" aria-label="10초 앞으로">10⟳</button>
   <span id="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></span>
   <span class="sp"></span>
-  <button id="thb" aria-label="화면 테마 전환" title="화면 테마 전환">☀</button>
+  <button id="thb" aria-label="화면 테마 전환">☀</button>
+  <button id="rchip" aria-label="재생 속도">1.0×</button>
   <button id="sumb">정리</button>
-  <button id="tog" aria-label="도구">☰</button>
  </div>
  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
- <div class="r">
-  <button id="slow" aria-label="느리게">−</button>
-  <span id="rv">1.00×</span>
-  <button id="fast" aria-label="빠르게">+</button>
-  <input id="rate" type="range" min="1" max="1.5" step="0.05" value="1" aria-label="재생 속도">
-  <button id="sleepb" aria-label="수면 타이머"></button>
- </div>
+ <div id="tabs"><button data-p="txt" class="on">녹취록</button><button data-p="ol">개요</button><button data-p="hy">연구 문제·신언</button><button id="tog" aria-label="도구">☰</button></div>
  <div id="panel">
+  <div class="r" id="spd">
+   <span style="font-size:14px;color:var(--mut)">설교 속도</span>
+   <button id="slow" aria-label="느리게">−</button>
+   <span id="rv">1.00×</span>
+   <button id="fast" aria-label="빠르게">+</button>
+   <input id="rate" type="range" min="1" max="1.5" step="0.05" value="1" aria-label="재생 속도">
+   <button id="sleepb" aria-label="수면 타이머"></button>
+  </div>
   <div id="nav"></div>
   <div class="row2"><input id="q" type="search" enterkeyhint="search" placeholder="단어 검색 (지금 보는 탭)">
    <button id="qp">▲</button><button id="qn">▼</button><span id="qc"></span></div>
@@ -350,15 +382,14 @@ body.selmode #selbar{display:flex}
   <div class="zz" id="zz"><span>😴 수면 타이머</span><button data-z="15">15분</button><button data-z="30">30분</button><button data-z="45">45분</button><button data-z="60">60분</button><button data-z="pt">대지 끝</button><button data-z="0">해제</button></div>
   <div class="row2"><button id="ghelp" style="flex:1">사용법 보기</button><button id="gsum" style="flex:1">중점정리 보기</button></div>
  </div>
- <div id="tabs"><button data-p="txt" class="on">녹취록</button><button data-p="ol">개요</button><button data-p="hy">연구 문제·신언</button></div>
 </div>
 <main id="txt" class="pane show"></main>
 <main id="ol" class="pane"></main>
 <main id="day" class="pane"><div id="dchips"></div><div id="dbody"></div></main>
 <main id="hy" class="pane"></main>
 <button id="fab">▶ 현재 위치</button>
-<div id="ttsbar"><div class="r1"><span>🔊</span><b id="ttsl">읽는 중</b><button id="ttsx" aria-label="읽기 끝">✕</button></div><div class="r2"><button id="ttsb" aria-label="이전 문장">⏮</button><button id="ttsp">❚❚</button><button id="ttsn" aria-label="다음 문장">⏭</button><span class="rt"><button id="ttsm">−</button><span id="ttsr">1.0×</span><button id="ttsu">+</button></span></div></div>
-<div id="selbar"><span id="selinfo"></span><button class="go" id="selcopy">복사</button><button class="go" id="selshare">글 공유</button><button class="go" id="selaudio">음성</button><button class="go" id="selbm">⭐북마크</button><button class="go" id="selcard">🖼카드</button><button class="go" id="selspk">🔊듣기</button><button id="selall">재생까지</button><button id="selx">취소</button></div>
+<div id="ttsbar"><button id="ttsb" aria-label="이전 문장">⏮︎</button><button id="ttsp" aria-label="멈춤 · 이어 듣기">❚❚</button><button id="ttsn" aria-label="다음 문장">⏭︎</button><b id="ttsl"></b><span class="rt"><button id="ttsm" aria-label="낭독 느리게">−</button><span id="ttsr">1.0×</span><button id="ttsu" aria-label="낭독 빠르게">+</button></span><button id="ttsx" aria-label="읽기 끝">✕</button></div>
+<div id="selbar"><span id="selinfo"></span><button class="go" id="selcopy">복사</button><button class="go" id="selshare">공유</button><button class="go" id="selaudio">음성</button><button class="go" id="selbm">북마크</button><button class="go" id="selcard">카드</button><button class="go" id="selspk">듣기</button><button id="selall">재생까지</button><button id="selx" aria-label="취소">✕</button></div>
 <div id="sum" class="sheet"><div class="sbox" id="sbox"></div></div>
 <div id="bm" class="sheet"><div class="sbox" id="bmbox"></div></div>
 <div id="card" class="sheet"><div class="sbox" id="cbox"></div></div>
@@ -434,9 +465,9 @@ function addBlk(pane,el,text,time,label,opt){opt=opt||{};const list=PANES[pane];
  return b;}
 function selRange(){return [Math.min(selA,selB),Math.max(selA,selB)];}
 function paintSel(){const [x,y]=selRange();Object.keys(PANES).forEach(p=>PANES[p].forEach((b,k)=>b.el.classList.toggle('sel',selMode&&p===selPane&&k>=x&&k<=y)));
- $('selinfo').textContent=(y-x+1)+'개 선택';
+ $('selinfo').textContent=(y-x+1)+'개';
  const L=PANES[selPane];const timed=L[x]&&L[x].time!=null;
- $('selaudio').style.display=timed?'':'none';$('selall').style.display=selPane==='txt'?'':'none';}
+ $('selaudio').style.display=timed?'':'none';$('selall').style.display=selPane==='txt'?'':'none';$('selspk').style.display=selPane==='day'?'':'none';}
 function startSel(p,i){try{getSelection().removeAllRanges()}catch(e){}selMode=true;selPane=p;selA=selB=i;document.body.classList.add('selmode');$('fab').style.display='none';paintSel();}
 function endSel(){selMode=false;document.body.classList.remove('selmode');Object.values(PANES).forEach(L=>L.forEach(b=>b.el.classList.remove('sel')));}
 function selText(withSrc){const [x,y]=selRange();const L=PANES[selPane];let s='';for(let k=x;k<=y;k++){if(k>x)s+=(L[k].para!=null&&L[k].para===L[k-1].para)?' ':'\n\n';s+=L[k].t;}
@@ -493,11 +524,11 @@ function ttsOl(i){ttsPane='ol';ttsTitle='개요';ttsQ=PANES.ol.map((b,k)=>k).fil
 function ttsSection(lab){ttsPane='day';ttsTitle=lab;ttsLabelSet([lab]);ttsGo(0);}
 function ttsGo(i){if(!HASDA){toast('이 파일에는 매일 말씀 음성이 없습니다');return;}
  if(!ttsQ.length){toast('읽을 내용이 없습니다');return;}
- if(!a.paused)a.pause();ttsOn=true;ttsPaused=false;$('ttsbar').classList.add('on');document.body.classList.add('ttson');ttsSpeak(i);}
+ if(!a.paused)a.pause();ttsOn=true;ttsPaused=false;$('ttsbar').classList.add('on');document.body.classList.add('ttson');barMode();ttsSpeak(i);}
 function ttsMark(){Object.values(PANES).forEach(L=>L.forEach(b=>b.el.classList.remove('tts')));}
 function ttsShow(){ttsMark();const b=ttsSrc()[ttsQ[ttsI]];if(!b)return;b.el.classList.add('tts');
  try{b.el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
- $('ttsl').textContent=ttsTitle+' · '+(ttsI+1)+'/'+ttsQ.length;}
+ $('ttsl').textContent=(ttsI+1)+'/'+ttsQ.length;$('ttsl').title=ttsTitle;}
 function ttsSpeak(i){ttsI=Math.max(0,Math.min(i,ttsQ.length-1));const T=ttsT(ttsI);if(!T)return ttsStop();
  ttsShow();ttsPaused=false;$('ttsp').textContent='❚❚';
  try{da.currentTime=T[0]}catch(e){}da.playbackRate=ttsRate;const pr=da.play();if(pr&&pr.catch)pr.catch(()=>{});}
@@ -507,7 +538,7 @@ da.addEventListener('timeupdate',()=>{if(!ttsOn||ttsPaused)return;const T=ttsT(t
   else{ttsStop();toast('다 읽었습니다');}}});
 da.addEventListener('ended',()=>{if(ttsOn)ttsStop();});
 function ttsPause(){if(!ttsOn)return;if(ttsPaused){ttsPaused=false;da.playbackRate=ttsRate;da.play();$('ttsp').textContent='❚❚';}else{ttsPaused=true;da.pause();$('ttsp').textContent='▶';}}
-function ttsStop(){ttsOn=false;ttsPaused=false;try{da.pause()}catch(e){}ttsMark();$('ttsbar').classList.remove('on');document.body.classList.remove('ttson');ttsPane='day';}
+function ttsStop(){ttsOn=false;ttsPaused=false;try{da.pause()}catch(e){}ttsMark();$('ttsbar').classList.remove('on');document.body.classList.remove('ttson');ttsPane='day';if(typeof barMode==='function')barMode();}
 function ttsSetRate(d){ttsRate=Math.round(Math.min(2,Math.max(0.6,ttsRate+d))*10)/10;LS.set('ttsRate',ttsRate);$('ttsr').textContent=ttsRate.toFixed(1)+'×';da.playbackRate=ttsRate;}
 function renderDay(di){const D=DAYS[di];if(!D)return;LS.set('day',di);curDayIdx=di;
  [...$('dchips').children].forEach((b,k)=>b.classList.toggle('on',k===di));
@@ -564,9 +595,9 @@ function renderDay(di){const D=DAYS[di];if(!D)return;LS.set('day',di);curDayIdx=
 const scrollPos={};
 function showTab(p){if(p===cur)return;if(selMode)endSel();clearMarks();$('q').value='';$('qc').textContent='';
  scrollPos[cur]=scrollY;cur=p;document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('show',e.id===p));
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
- buildNav();scrollTo({top:scrollPos[p]||0});$('fab').style.display='none';LS.set('tab',p);}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.p));
+ document.querySelectorAll('#tabs button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ buildNav();scrollTo({top:scrollPos[p]||0});$('fab').style.display='none';LS.set('tab',p);if(typeof barMode==='function')barMode();}
+document.querySelectorAll('#tabs button[data-p]').forEach(b=>b.onclick=()=>showTab(b.dataset.p));
 
 // ---------- 목차(로마숫자) ----------
 function barH(){return $('bar').offsetHeight}
@@ -628,7 +659,7 @@ const skip=d=>{a.currentTime=Math.min(a.duration||1e9,Math.max(0,a.currentTime+d
 $('b10').onclick=()=>skip(-10);$('f10').onclick=()=>skip(10);$('b5').onclick=()=>skip(-5);$('f5').onclick=()=>skip(5);
 $('seek').addEventListener('input',e=>{seeking=true;$('cur').textContent=fmt(e.target.value/1000*a.duration);});
 $('seek').addEventListener('change',e=>{a.currentTime=e.target.value/1000*a.duration;seeking=false;userT=0;});
-function setRate(v){v=Math.round(Math.min(1.5,Math.max(1,v))*20)/20;a.playbackRate=v;$('rate').value=v;$('rv').textContent=v.toFixed(2)+'×';LS.set('rate',v);}
+function setRate(v){v=Math.round(Math.min(1.5,Math.max(1,v))*20)/20;a.playbackRate=v;$('rate').value=v;$('rv').textContent=v.toFixed(2)+'×';$('rchip').textContent=(Math.round(v*100)%10?v.toFixed(2):v.toFixed(1))+'×';LS.set('rate',v);}
 $('rate').addEventListener('input',e=>setRate(+e.target.value));
 $('slow').onclick=()=>setRate(a.playbackRate-0.05);$('fast').onclick=()=>setRate(a.playbackRate+0.05);$('rate1').onclick=()=>setRate(1);
 let fs=17;function setFs(v){fs=Math.min(30,Math.max(13,v));document.documentElement.style.setProperty('--fs',fs+'px');LS.set('fs',fs);}
@@ -649,7 +680,9 @@ $('thb').onclick=()=>{const i=TH_ORDER.indexOf(curTheme);setTheme(TH_ORDER[(i+1)
 $('thbar').addEventListener('click',e=>{const b=e.target.closest('button[data-th]');if(b)setTheme(b.dataset.th);});
 setTheme(curTheme,true);
 $('fplus').onclick=()=>setFs(fs+1);$('fminus').onclick=()=>setFs(fs-1);
-$('tog').onclick=()=>$('bar').classList.toggle('open');
+$('tog').onclick=$('rchip').onclick=()=>$('bar').classList.toggle('open');
+function barMode(){document.body.classList.toggle('noplay',a.paused&&(ttsOn||cur==='day'||cur==='hy'));}
+a.addEventListener('play',barMode);a.addEventListener('pause',barMode);barMode();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selMode){endSel();return}
  if(e.target.tagName==='TEXTAREA'||(e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&e.target.type!=='range'))return;
  if(e.code==='Space'){e.preventDefault();a.paused?a.play():a.pause();}
@@ -1201,33 +1234,28 @@ $('gbox').innerHTML=`<h2>사용법</h2>
 <li><span class="k">정리 복사</span> / <span class="k">정리 공유</span>로 카톡 등에 보낼 수 있습니다</li></ul>
 <h3>▶ 듣기</h3><ul>
 <li><span class="k">⟲10</span> <span class="k">10⟳</span> 10초 이동, 막대를 밀어 위치 이동</li>
-<li>속도 <span class="k">−</span> <span class="k">+</span> 또는 슬라이더: <b>1.0~1.5배</b>, 0.05씩</li>
+<li>속도: 맨 위 <span class="k">1.0×</span>를 누르면 <span class="k">−</span> <span class="k">+</span>와 막대가 열립니다. <b>1.0~1.5배</b>, 0.05씩</li>
+<li>연구 문제·신언 탭에서는 화면을 넓게 쓰려고 재생 줄을 접습니다. <span class="k">☰</span>를 누르면 다시 보입니다</li>
 <li>문단을 <b>짧게 누르면</b> 그 문단부터 재생(녹취록·개요)</li>
 <li>손으로 넘기면 6초간 따라가기를 멈춥니다. 놓쳤으면 <span class="k">▶ 현재 위치</span></li>
 <li>화면을 꺼도 재생되고, 잠금화면·이어폰으로 재생/정지·10초 이동이 됩니다</li></ul>
 <h3>📋 원하는 부분 복사 · 카톡 공유 (모든 탭)</h3><ul>
 <li>복사할 문단을 <b>길게 누르면</b> 선택 모드(파란색)</li>
 <li>끝 문단을 <b>짧게 누르면</b> 거기까지 이어서 선택</li>
-<li>아래 바: <span class="k">복사</span> · <span class="k">글 공유</span>(카톡 등) · <span class="k">음성</span>(녹음 부분만 잘라 mp3로 보내기, 녹취록·개요) · <span class="k">재생까지</span>(녹취록) · <span class="k">취소</span></li>
+<li>아래 바: <span class="k">복사</span> · <span class="k">공유</span>(카톡 등) · <span class="k">음성</span>(녹음 부분만 잘라 mp3로 보내기, 녹취록·개요) · <span class="k">재생까지</span>(녹취록) · <span class="k">✕</span> 취소</li>
 
 
 <li>공유 글 끝에 출처가 붙습니다. ☰에서 끌 수 있습니다. 공유창이 안 열리면 자동 복사되니 붙여넣기 하세요</li></ul>
 <h3>⭐ 북마크와 메모</h3><ul>
-<li>문단을 길게 눌러 선택하고 <span class="k">⭐북마크</span>를 누르면 저장되고 목록이 열립니다. 저장한 부분에는 <b>노란 밑줄</b>이 생깁니다</li>
+<li>문단을 길게 눌러 선택하고 <span class="k">북마크</span>를 누르면 저장되고 목록이 열립니다. 저장한 부분에는 <b>노란 밑줄</b>이 생깁니다</li>
 <li>목록(☰ → <span class="k">내 북마크</span>)에서 메모를 적으면 자동 저장됩니다. 항목마다 <span class="k">이동</span> <span class="k">복사</span> <span class="k">공유</span> <span class="k">🖼카드</span> <span class="k">삭제</span>가 있고, 맨 아래에서 <b>전체 복사·공유</b>(메모 포함)를 할 수 있습니다</li>
 <li>북마크와 메모는 이 폰에만 저장됩니다</li></ul>
 <h3>😴 수면 타이머</h3><ul>
 <li>☰ → 수면 타이머: <span class="k">15분</span> <span class="k">30분</span> <span class="k">45분</span> <span class="k">60분</span> 뒤, 또는 <span class="k">대지 끝</span>(지금 듣는 대지가 끝날 때)에 자동으로 멈춥니다</li>
-<li>켜 두면 속도 줄 오른쪽에 <span class="k">😴 남은 시간</span>이 보이고, 누르면 도구가 열려 <span class="k">해제</span>할 수 있습니다</li></ul>
+<li>켜 두면 ☰ 안 속도 줄 오른쪽에 <span class="k">😴 남은 시간</span>이 보이고, 누르면 도구가 열려 <span class="k">해제</span>할 수 있습니다</li></ul>
 <h3>🖼 카드 이미지</h3><ul>
-<li>선택 바의 <span class="k">🖼카드</span>, 북마크의 <span class="k">🖼카드</span>, 중점정리의 <span class="k">핵심을 카드 이미지로</span>를 누르면 그림 카드가 만들어집니다</li>
+<li>선택 바의 <span class="k">카드</span>, 북마크의 <span class="k">🖼카드</span>, 중점정리의 <span class="k">핵심을 카드 이미지로</span>를 누르면 그림 카드가 만들어집니다</li>
 <li>색(크림·밤하늘·새벽)을 고르고 <span class="k">공유</span>로 카톡에 그림으로 보내거나 <span class="k">저장</span>합니다. 출처와 시간이 들어가고, 북마크에서 만들면 내 메모도 같이 들어갑니다</li></ul>
-<h3>🔊 매일 말씀 듣기 (매일 탭)</h3><ul>
-<li>매일 탭 맨 위 <span class="k">🔊 이 날 말씀 소리 내어 듣기</span>를 누르면 개요 → 암송 구절 → 아침의 누림 → 오늘의 읽을 말씀을 차례로 들려줍니다. 각 제목 옆 <span class="k">🔊</span>은 그 부분만 들려줍니다</li>
-<li>듣는 문장이 노랗게 표시되고 화면이 따라갑니다. 듣는 중에 다른 문장을 누르면 거기서부터 들려줍니다</li>
-<li>아래 막대에서 <span class="k">❚❚</span> 멈춤, <span class="k">⏮ ⏭</span> 이전·다음 문장, <span class="k">− +</span> 속도, <span class="k">✕</span> 끝내기</li>
-<li>길게 눌러 선택한 뒤 <span class="k">🔊듣기</span>를 누르면 고른 문장만 들려줍니다</li>
-<li>이 음성은 낭독용으로 따로 만든 음성입니다. 설교 녹음을 재생하면 매일 말씀 듣기는 멈춥니다</li></ul>
 <h3>☰ 도구</h3><ul>
 <li>목차 Ⅰ~Ⅵ 바로가기(녹취록·개요), 단어 검색(지금 보는 탭에서), 글자 크기, 자동 스크롤, 5초 이동</li></ul>
 <h3>그 밖에</h3><ul>
@@ -1535,28 +1563,60 @@ body.selmode #selbar{display:flex}
  #sum .bd li{font-size:16px}
 }
 @media(max-width:430px){#time{white-space:normal!important;overflow:visible!important;font-size:11.5px!important;line-height:1.3!important}}
+
+/* 01-01 얇은 메뉴 */
+#bar{padding:max(0px,env(safe-area-inset-top)) 8px 0}
+#bar .r{gap:4px}
+#prow{padding-top:4px}
+#prow button{min-height:36px;height:36px;min-width:38px;padding:0 6px;font-size:14px}
+#prow #play{min-width:46px;border-radius:18px;font-size:15px}
+#prow #rchip{min-width:46px;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+#prow #sumb{font-size:14.5px;padding:0 6px}
+#thb{display:none}
+#seek{display:block;height:18px}
+#tabs{margin:0 -8px 0;border-top:0;align-items:stretch}
+#tabs button{min-height:36px;height:36px;font-size:14.5px;border-bottom-width:2.5px}
+#tabs #tog{flex:0 0 44px;min-width:44px;color:var(--fg);font-size:17px}
+#panel{border-top:1px solid var(--line)}
+#spd{margin-bottom:6px}
+body.noplay #bar:not(.open) #prow,body.noplay #bar:not(.open) #seek{display:none}
+#ttsbar{left:0;right:0;bottom:0;border:0;border-top:1.5px solid var(--acc);border-radius:0;padding:4px 8px calc(4px + var(--sab));flex-direction:row;align-items:center;gap:4px;box-shadow:0 -2px 8px #0002}
+#ttsbar button{min-width:38px;height:38px;min-height:38px;padding:0;font-size:15px}
+#ttsbar #ttsp{min-width:46px}
+#ttsbar #ttsl{flex:1;min-width:0;text-align:left;padding-left:6px;font-size:13px;color:var(--acc);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+#ttsbar .rt{gap:2px}#ttsbar .rt button{min-width:34px;height:38px}
+#ttsbar #ttsr{min-width:32px;text-align:center}
+#ttsbar #ttsx{margin-left:4px}
+body.ttson #dbody,body.ttson #ol{padding-bottom:70px}
+#selbar{left:0;right:0;bottom:0;transform:none;width:auto;border:0;border-top:1.5px solid var(--sel);border-radius:0;padding:5px 6px calc(5px + var(--sab));flex-wrap:nowrap;gap:4px;box-shadow:0 -2px 8px #0003}
+#selbar button{flex:1 1 auto;min-width:0;min-height:38px;height:38px;padding:0 5px;font-size:13.5px}
+#selinfo{flex:0 0 auto;font-size:12.5px;padding:0 3px;white-space:nowrap}
+#fab{bottom:calc(14px + var(--sab))}
+@media(min-width:700px){#selbar,#ttsbar{justify-content:center}#selbar button{flex:0 0 auto;padding:0 14px}#ttsbar #ttsl{flex:0 0 120px}}
 </style></head><body>
 <div id="load">불러오는 중…</div>
 <div id="bar">
- <div class="r">
+ <div class="r" id="prow">
+  <button id="play" aria-label="설교 재생">▶</button>
   <button id="b10" aria-label="10초 뒤로">⟲10</button>
-  <button id="play">▶</button>
   <button id="f10" aria-label="10초 앞으로">10⟳</button>
   <span id="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></span>
   <span class="sp"></span>
-  <button id="thb" aria-label="화면 테마 전환" title="화면 테마 전환">☀</button>
+  <button id="thb" aria-label="화면 테마 전환">☀</button>
+  <button id="rchip" aria-label="재생 속도">1.0×</button>
   <button id="sumb">정리</button>
-  <button id="tog" aria-label="도구">☰</button>
  </div>
  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
- <div class="r">
-  <button id="slow" aria-label="느리게">−</button>
-  <span id="rv">1.00×</span>
-  <button id="fast" aria-label="빠르게">+</button>
-  <input id="rate" type="range" min="1" max="1.5" step="0.05" value="1" aria-label="재생 속도">
-  <button id="sleepb" aria-label="수면 타이머"></button>
- </div>
+ <div id="tabs"><button data-p="txt" class="on">녹취록</button><button data-p="ol">개요</button><button data-p="hy">연구 문제·신언</button><button id="tog" aria-label="도구">☰</button></div>
  <div id="panel">
+  <div class="r" id="spd">
+   <span style="font-size:14px;color:var(--mut)">설교 속도</span>
+   <button id="slow" aria-label="느리게">−</button>
+   <span id="rv">1.00×</span>
+   <button id="fast" aria-label="빠르게">+</button>
+   <input id="rate" type="range" min="1" max="1.5" step="0.05" value="1" aria-label="재생 속도">
+   <button id="sleepb" aria-label="수면 타이머"></button>
+  </div>
   <div id="nav"></div>
   <div class="row2"><input id="q" type="search" enterkeyhint="search" placeholder="단어 검색 (지금 보는 탭)">
    <button id="qp">▲</button><button id="qn">▼</button><span id="qc"></span></div>
@@ -1569,15 +1629,14 @@ body.selmode #selbar{display:flex}
   <div class="zz" id="zz"><span>😴 수면 타이머</span><button data-z="15">15분</button><button data-z="30">30분</button><button data-z="45">45분</button><button data-z="60">60분</button><button data-z="pt">대지 끝</button><button data-z="0">해제</button></div>
   <div class="row2"><button id="ghelp" style="flex:1">사용법 보기</button><button id="gsum" style="flex:1">중점정리 보기</button></div>
  </div>
- <div id="tabs"><button data-p="txt" class="on">녹취록</button><button data-p="ol">개요</button><button data-p="hy">연구 문제·신언</button></div>
 </div>
 <main id="txt" class="pane show"></main>
 <main id="ol" class="pane"></main>
 <main id="day" class="pane"><div id="dchips"></div><div id="dbody"></div></main>
 <main id="hy" class="pane"></main>
 <button id="fab">▶ 현재 위치</button>
-<div id="ttsbar"><div class="r1"><span>🔊</span><b id="ttsl">읽는 중</b><button id="ttsx" aria-label="읽기 끝">✕</button></div><div class="r2"><button id="ttsb" aria-label="이전 문장">⏮</button><button id="ttsp">❚❚</button><button id="ttsn" aria-label="다음 문장">⏭</button><span class="rt"><button id="ttsm">−</button><span id="ttsr">1.0×</span><button id="ttsu">+</button></span></div></div>
-<div id="selbar"><span id="selinfo"></span><button class="go" id="selcopy">복사</button><button class="go" id="selshare">글 공유</button><button class="go" id="selaudio">음성</button><button class="go" id="selbm">⭐북마크</button><button class="go" id="selcard">🖼카드</button><button class="go" id="selspk">🔊듣기</button><button id="selall">재생까지</button><button id="selx">취소</button></div>
+<div id="ttsbar"><button id="ttsb" aria-label="이전 문장">⏮︎</button><button id="ttsp" aria-label="멈춤 · 이어 듣기">❚❚</button><button id="ttsn" aria-label="다음 문장">⏭︎</button><b id="ttsl"></b><span class="rt"><button id="ttsm" aria-label="낭독 느리게">−</button><span id="ttsr">1.0×</span><button id="ttsu" aria-label="낭독 빠르게">+</button></span><button id="ttsx" aria-label="읽기 끝">✕</button></div>
+<div id="selbar"><span id="selinfo"></span><button class="go" id="selcopy">복사</button><button class="go" id="selshare">공유</button><button class="go" id="selaudio">음성</button><button class="go" id="selbm">북마크</button><button class="go" id="selcard">카드</button><button class="go" id="selspk">듣기</button><button id="selall">재생까지</button><button id="selx" aria-label="취소">✕</button></div>
 <div id="sum" class="sheet"><div class="sbox" id="sbox"></div></div>
 <div id="bm" class="sheet"><div class="sbox" id="bmbox"></div></div>
 <div id="card" class="sheet"><div class="sbox" id="cbox"></div></div>
@@ -1653,9 +1712,9 @@ function addBlk(pane,el,text,time,label,opt){opt=opt||{};const list=PANES[pane];
  return b;}
 function selRange(){return [Math.min(selA,selB),Math.max(selA,selB)];}
 function paintSel(){const [x,y]=selRange();Object.keys(PANES).forEach(p=>PANES[p].forEach((b,k)=>b.el.classList.toggle('sel',selMode&&p===selPane&&k>=x&&k<=y)));
- $('selinfo').textContent=(y-x+1)+'개 선택';
+ $('selinfo').textContent=(y-x+1)+'개';
  const L=PANES[selPane];const timed=L[x]&&L[x].time!=null;
- $('selaudio').style.display=timed?'':'none';$('selall').style.display=selPane==='txt'?'':'none';}
+ $('selaudio').style.display=timed?'':'none';$('selall').style.display=selPane==='txt'?'':'none';$('selspk').style.display=selPane==='day'?'':'none';}
 function startSel(p,i){try{getSelection().removeAllRanges()}catch(e){}selMode=true;selPane=p;selA=selB=i;document.body.classList.add('selmode');$('fab').style.display='none';paintSel();}
 function endSel(){selMode=false;document.body.classList.remove('selmode');Object.values(PANES).forEach(L=>L.forEach(b=>b.el.classList.remove('sel')));}
 function selText(withSrc){const [x,y]=selRange();const L=PANES[selPane];let s='';for(let k=x;k<=y;k++){if(k>x)s+=(L[k].para!=null&&L[k].para===L[k-1].para)?' ':'\n\n';s+=L[k].t;}
@@ -1712,11 +1771,11 @@ function ttsOl(i){ttsPane='ol';ttsTitle='개요';ttsQ=PANES.ol.map((b,k)=>k).fil
 function ttsSection(lab){ttsPane='day';ttsTitle=lab;ttsLabelSet([lab]);ttsGo(0);}
 function ttsGo(i){if(!HASDA){toast('이 파일에는 매일 말씀 음성이 없습니다');return;}
  if(!ttsQ.length){toast('읽을 내용이 없습니다');return;}
- if(!a.paused)a.pause();ttsOn=true;ttsPaused=false;$('ttsbar').classList.add('on');document.body.classList.add('ttson');ttsSpeak(i);}
+ if(!a.paused)a.pause();ttsOn=true;ttsPaused=false;$('ttsbar').classList.add('on');document.body.classList.add('ttson');barMode();ttsSpeak(i);}
 function ttsMark(){Object.values(PANES).forEach(L=>L.forEach(b=>b.el.classList.remove('tts')));}
 function ttsShow(){ttsMark();const b=ttsSrc()[ttsQ[ttsI]];if(!b)return;b.el.classList.add('tts');
  try{b.el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
- $('ttsl').textContent=ttsTitle+' · '+(ttsI+1)+'/'+ttsQ.length;}
+ $('ttsl').textContent=(ttsI+1)+'/'+ttsQ.length;$('ttsl').title=ttsTitle;}
 function ttsSpeak(i){ttsI=Math.max(0,Math.min(i,ttsQ.length-1));const T=ttsT(ttsI);if(!T)return ttsStop();
  ttsShow();ttsPaused=false;$('ttsp').textContent='❚❚';
  try{da.currentTime=T[0]}catch(e){}da.playbackRate=ttsRate;const pr=da.play();if(pr&&pr.catch)pr.catch(()=>{});}
@@ -1726,7 +1785,7 @@ da.addEventListener('timeupdate',()=>{if(!ttsOn||ttsPaused)return;const T=ttsT(t
   else{ttsStop();toast('다 읽었습니다');}}});
 da.addEventListener('ended',()=>{if(ttsOn)ttsStop();});
 function ttsPause(){if(!ttsOn)return;if(ttsPaused){ttsPaused=false;da.playbackRate=ttsRate;da.play();$('ttsp').textContent='❚❚';}else{ttsPaused=true;da.pause();$('ttsp').textContent='▶';}}
-function ttsStop(){ttsOn=false;ttsPaused=false;try{da.pause()}catch(e){}ttsMark();$('ttsbar').classList.remove('on');document.body.classList.remove('ttson');ttsPane='day';}
+function ttsStop(){ttsOn=false;ttsPaused=false;try{da.pause()}catch(e){}ttsMark();$('ttsbar').classList.remove('on');document.body.classList.remove('ttson');ttsPane='day';if(typeof barMode==='function')barMode();}
 function ttsSetRate(d){ttsRate=Math.round(Math.min(2,Math.max(0.6,ttsRate+d))*10)/10;LS.set('ttsRate',ttsRate);$('ttsr').textContent=ttsRate.toFixed(1)+'×';da.playbackRate=ttsRate;}
 function renderDay(di){const D=DAYS[di];if(!D)return;LS.set('day',di);curDayIdx=di;
  [...$('dchips').children].forEach((b,k)=>b.classList.toggle('on',k===di));
@@ -1783,9 +1842,9 @@ function renderDay(di){const D=DAYS[di];if(!D)return;LS.set('day',di);curDayIdx=
 const scrollPos={};
 function showTab(p){if(p===cur)return;if(selMode)endSel();clearMarks();$('q').value='';$('qc').textContent='';
  scrollPos[cur]=scrollY;cur=p;document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('show',e.id===p));
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
- buildNav();scrollTo({top:scrollPos[p]||0});$('fab').style.display='none';LS.set('tab',p);}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.p));
+ document.querySelectorAll('#tabs button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ buildNav();scrollTo({top:scrollPos[p]||0});$('fab').style.display='none';LS.set('tab',p);if(typeof barMode==='function')barMode();}
+document.querySelectorAll('#tabs button[data-p]').forEach(b=>b.onclick=()=>showTab(b.dataset.p));
 
 // ---------- 목차(로마숫자) ----------
 function barH(){return $('bar').offsetHeight}
@@ -1847,7 +1906,7 @@ const skip=d=>{a.currentTime=Math.min(a.duration||1e9,Math.max(0,a.currentTime+d
 $('b10').onclick=()=>skip(-10);$('f10').onclick=()=>skip(10);$('b5').onclick=()=>skip(-5);$('f5').onclick=()=>skip(5);
 $('seek').addEventListener('input',e=>{seeking=true;$('cur').textContent=fmt(e.target.value/1000*a.duration);});
 $('seek').addEventListener('change',e=>{a.currentTime=e.target.value/1000*a.duration;seeking=false;userT=0;});
-function setRate(v){v=Math.round(Math.min(1.5,Math.max(1,v))*20)/20;a.playbackRate=v;$('rate').value=v;$('rv').textContent=v.toFixed(2)+'×';LS.set('rate',v);}
+function setRate(v){v=Math.round(Math.min(1.5,Math.max(1,v))*20)/20;a.playbackRate=v;$('rate').value=v;$('rv').textContent=v.toFixed(2)+'×';$('rchip').textContent=(Math.round(v*100)%10?v.toFixed(2):v.toFixed(1))+'×';LS.set('rate',v);}
 $('rate').addEventListener('input',e=>setRate(+e.target.value));
 $('slow').onclick=()=>setRate(a.playbackRate-0.05);$('fast').onclick=()=>setRate(a.playbackRate+0.05);$('rate1').onclick=()=>setRate(1);
 let fs=17;function setFs(v){fs=Math.min(30,Math.max(13,v));document.documentElement.style.setProperty('--fs',fs+'px');LS.set('fs',fs);}
@@ -1868,7 +1927,9 @@ $('thb').onclick=()=>{const i=TH_ORDER.indexOf(curTheme);setTheme(TH_ORDER[(i+1)
 $('thbar').addEventListener('click',e=>{const b=e.target.closest('button[data-th]');if(b)setTheme(b.dataset.th);});
 setTheme(curTheme,true);
 $('fplus').onclick=()=>setFs(fs+1);$('fminus').onclick=()=>setFs(fs-1);
-$('tog').onclick=()=>$('bar').classList.toggle('open');
+$('tog').onclick=$('rchip').onclick=()=>$('bar').classList.toggle('open');
+function barMode(){document.body.classList.toggle('noplay',a.paused&&(ttsOn||cur==='day'||cur==='hy'));}
+a.addEventListener('play',barMode);a.addEventListener('pause',barMode);barMode();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selMode){endSel();return}
  if(e.target.tagName==='TEXTAREA'||(e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&e.target.type!=='range'))return;
  if(e.code==='Space'){e.preventDefault();a.paused?a.play():a.pause();}
@@ -2420,33 +2481,28 @@ $('gbox').innerHTML=`<h2>사용법</h2>
 <li><span class="k">정리 복사</span> / <span class="k">정리 공유</span>로 카톡 등에 보낼 수 있습니다</li></ul>
 <h3>▶ 듣기</h3><ul>
 <li><span class="k">⟲10</span> <span class="k">10⟳</span> 10초 이동, 막대를 밀어 위치 이동</li>
-<li>속도 <span class="k">−</span> <span class="k">+</span> 또는 슬라이더: <b>1.0~1.5배</b>, 0.05씩</li>
+<li>속도: 맨 위 <span class="k">1.0×</span>를 누르면 <span class="k">−</span> <span class="k">+</span>와 막대가 열립니다. <b>1.0~1.5배</b>, 0.05씩</li>
+<li>연구 문제·신언 탭에서는 화면을 넓게 쓰려고 재생 줄을 접습니다. <span class="k">☰</span>를 누르면 다시 보입니다</li>
 <li>문단을 <b>짧게 누르면</b> 그 문단부터 재생(녹취록·개요)</li>
 <li>손으로 넘기면 6초간 따라가기를 멈춥니다. 놓쳤으면 <span class="k">▶ 현재 위치</span></li>
 <li>화면을 꺼도 재생되고, 잠금화면·이어폰으로 재생/정지·10초 이동이 됩니다</li></ul>
 <h3>📋 원하는 부분 복사 · 카톡 공유 (모든 탭)</h3><ul>
 <li>복사할 문단을 <b>길게 누르면</b> 선택 모드(파란색)</li>
 <li>끝 문단을 <b>짧게 누르면</b> 거기까지 이어서 선택</li>
-<li>아래 바: <span class="k">복사</span> · <span class="k">글 공유</span>(카톡 등) · <span class="k">음성</span>(녹음 부분만 잘라 mp3로 보내기, 녹취록·개요) · <span class="k">재생까지</span>(녹취록) · <span class="k">취소</span></li>
+<li>아래 바: <span class="k">복사</span> · <span class="k">공유</span>(카톡 등) · <span class="k">음성</span>(녹음 부분만 잘라 mp3로 보내기, 녹취록·개요) · <span class="k">재생까지</span>(녹취록) · <span class="k">✕</span> 취소</li>
 
 
 <li>공유 글 끝에 출처가 붙습니다. ☰에서 끌 수 있습니다. 공유창이 안 열리면 자동 복사되니 붙여넣기 하세요</li></ul>
 <h3>⭐ 북마크와 메모</h3><ul>
-<li>문단을 길게 눌러 선택하고 <span class="k">⭐북마크</span>를 누르면 저장되고 목록이 열립니다. 저장한 부분에는 <b>노란 밑줄</b>이 생깁니다</li>
+<li>문단을 길게 눌러 선택하고 <span class="k">북마크</span>를 누르면 저장되고 목록이 열립니다. 저장한 부분에는 <b>노란 밑줄</b>이 생깁니다</li>
 <li>목록(☰ → <span class="k">내 북마크</span>)에서 메모를 적으면 자동 저장됩니다. 항목마다 <span class="k">이동</span> <span class="k">복사</span> <span class="k">공유</span> <span class="k">🖼카드</span> <span class="k">삭제</span>가 있고, 맨 아래에서 <b>전체 복사·공유</b>(메모 포함)를 할 수 있습니다</li>
 <li>북마크와 메모는 이 폰에만 저장됩니다</li></ul>
 <h3>😴 수면 타이머</h3><ul>
 <li>☰ → 수면 타이머: <span class="k">15분</span> <span class="k">30분</span> <span class="k">45분</span> <span class="k">60분</span> 뒤, 또는 <span class="k">대지 끝</span>(지금 듣는 대지가 끝날 때)에 자동으로 멈춥니다</li>
-<li>켜 두면 속도 줄 오른쪽에 <span class="k">😴 남은 시간</span>이 보이고, 누르면 도구가 열려 <span class="k">해제</span>할 수 있습니다</li></ul>
+<li>켜 두면 ☰ 안 속도 줄 오른쪽에 <span class="k">😴 남은 시간</span>이 보이고, 누르면 도구가 열려 <span class="k">해제</span>할 수 있습니다</li></ul>
 <h3>🖼 카드 이미지</h3><ul>
-<li>선택 바의 <span class="k">🖼카드</span>, 북마크의 <span class="k">🖼카드</span>, 중점정리의 <span class="k">핵심을 카드 이미지로</span>를 누르면 그림 카드가 만들어집니다</li>
+<li>선택 바의 <span class="k">카드</span>, 북마크의 <span class="k">🖼카드</span>, 중점정리의 <span class="k">핵심을 카드 이미지로</span>를 누르면 그림 카드가 만들어집니다</li>
 <li>색(크림·밤하늘·새벽)을 고르고 <span class="k">공유</span>로 카톡에 그림으로 보내거나 <span class="k">저장</span>합니다. 출처와 시간이 들어가고, 북마크에서 만들면 내 메모도 같이 들어갑니다</li></ul>
-<h3>🔊 매일 말씀 듣기 (매일 탭)</h3><ul>
-<li>매일 탭 맨 위 <span class="k">🔊 이 날 말씀 소리 내어 듣기</span>를 누르면 개요 → 암송 구절 → 아침의 누림 → 오늘의 읽을 말씀을 차례로 들려줍니다. 각 제목 옆 <span class="k">🔊</span>은 그 부분만 들려줍니다</li>
-<li>듣는 문장이 노랗게 표시되고 화면이 따라갑니다. 듣는 중에 다른 문장을 누르면 거기서부터 들려줍니다</li>
-<li>아래 막대에서 <span class="k">❚❚</span> 멈춤, <span class="k">⏮ ⏭</span> 이전·다음 문장, <span class="k">− +</span> 속도, <span class="k">✕</span> 끝내기</li>
-<li>길게 눌러 선택한 뒤 <span class="k">🔊듣기</span>를 누르면 고른 문장만 들려줍니다</li>
-<li>이 음성은 낭독용으로 따로 만든 음성입니다. 설교 녹음을 재생하면 매일 말씀 듣기는 멈춥니다</li></ul>
 <h3>☰ 도구</h3><ul>
 <li>목차 Ⅰ~Ⅵ 바로가기(녹취록·개요), 단어 검색(지금 보는 탭에서), 글자 크기, 자동 스크롤, 5초 이동</li></ul>
 <h3>그 밖에</h3><ul>
@@ -2754,28 +2810,60 @@ body.selmode #selbar{display:flex}
  #sum .bd li{font-size:16px}
 }
 @media(max-width:430px){#time{white-space:normal!important;overflow:visible!important;font-size:11.5px!important;line-height:1.3!important}}
+
+/* 01-01 얇은 메뉴 */
+#bar{padding:max(0px,env(safe-area-inset-top)) 8px 0}
+#bar .r{gap:4px}
+#prow{padding-top:4px}
+#prow button{min-height:36px;height:36px;min-width:38px;padding:0 6px;font-size:14px}
+#prow #play{min-width:46px;border-radius:18px;font-size:15px}
+#prow #rchip{min-width:46px;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+#prow #sumb{font-size:14.5px;padding:0 6px}
+#thb{display:none}
+#seek{display:block;height:18px}
+#tabs{margin:0 -8px 0;border-top:0;align-items:stretch}
+#tabs button{min-height:36px;height:36px;font-size:14.5px;border-bottom-width:2.5px}
+#tabs #tog{flex:0 0 44px;min-width:44px;color:var(--fg);font-size:17px}
+#panel{border-top:1px solid var(--line)}
+#spd{margin-bottom:6px}
+body.noplay #bar:not(.open) #prow,body.noplay #bar:not(.open) #seek{display:none}
+#ttsbar{left:0;right:0;bottom:0;border:0;border-top:1.5px solid var(--acc);border-radius:0;padding:4px 8px calc(4px + var(--sab));flex-direction:row;align-items:center;gap:4px;box-shadow:0 -2px 8px #0002}
+#ttsbar button{min-width:38px;height:38px;min-height:38px;padding:0;font-size:15px}
+#ttsbar #ttsp{min-width:46px}
+#ttsbar #ttsl{flex:1;min-width:0;text-align:left;padding-left:6px;font-size:13px;color:var(--acc);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+#ttsbar .rt{gap:2px}#ttsbar .rt button{min-width:34px;height:38px}
+#ttsbar #ttsr{min-width:32px;text-align:center}
+#ttsbar #ttsx{margin-left:4px}
+body.ttson #dbody,body.ttson #ol{padding-bottom:70px}
+#selbar{left:0;right:0;bottom:0;transform:none;width:auto;border:0;border-top:1.5px solid var(--sel);border-radius:0;padding:5px 6px calc(5px + var(--sab));flex-wrap:nowrap;gap:4px;box-shadow:0 -2px 8px #0003}
+#selbar button{flex:1 1 auto;min-width:0;min-height:38px;height:38px;padding:0 5px;font-size:13.5px}
+#selinfo{flex:0 0 auto;font-size:12.5px;padding:0 3px;white-space:nowrap}
+#fab{bottom:calc(14px + var(--sab))}
+@media(min-width:700px){#selbar,#ttsbar{justify-content:center}#selbar button{flex:0 0 auto;padding:0 14px}#ttsbar #ttsl{flex:0 0 120px}}
 </style></head><body>
 <div id="load">불러오는 중…</div>
 <div id="bar">
- <div class="r">
+ <div class="r" id="prow">
+  <button id="play" aria-label="설교 재생">▶</button>
   <button id="b10" aria-label="10초 뒤로">⟲10</button>
-  <button id="play">▶</button>
   <button id="f10" aria-label="10초 앞으로">10⟳</button>
   <span id="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></span>
   <span class="sp"></span>
-  <button id="thb" aria-label="화면 테마 전환" title="화면 테마 전환">☀</button>
+  <button id="thb" aria-label="화면 테마 전환">☀</button>
+  <button id="rchip" aria-label="재생 속도">1.0×</button>
   <button id="sumb">정리</button>
-  <button id="tog" aria-label="도구">☰</button>
  </div>
  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
- <div class="r">
-  <button id="slow" aria-label="느리게">−</button>
-  <span id="rv">1.00×</span>
-  <button id="fast" aria-label="빠르게">+</button>
-  <input id="rate" type="range" min="1" max="1.5" step="0.05" value="1" aria-label="재생 속도">
-  <button id="sleepb" aria-label="수면 타이머"></button>
- </div>
+ <div id="tabs"><button data-p="txt" class="on">녹취록</button><button data-p="ol">개요</button><button data-p="hy">연구 문제·신언</button><button id="tog" aria-label="도구">☰</button></div>
  <div id="panel">
+  <div class="r" id="spd">
+   <span style="font-size:14px;color:var(--mut)">설교 속도</span>
+   <button id="slow" aria-label="느리게">−</button>
+   <span id="rv">1.00×</span>
+   <button id="fast" aria-label="빠르게">+</button>
+   <input id="rate" type="range" min="1" max="1.5" step="0.05" value="1" aria-label="재생 속도">
+   <button id="sleepb" aria-label="수면 타이머"></button>
+  </div>
   <div id="nav"></div>
   <div class="row2"><input id="q" type="search" enterkeyhint="search" placeholder="단어 검색 (지금 보는 탭)">
    <button id="qp">▲</button><button id="qn">▼</button><span id="qc"></span></div>
@@ -2788,15 +2876,14 @@ body.selmode #selbar{display:flex}
   <div class="zz" id="zz"><span>😴 수면 타이머</span><button data-z="15">15분</button><button data-z="30">30분</button><button data-z="45">45분</button><button data-z="60">60분</button><button data-z="pt">대지 끝</button><button data-z="0">해제</button></div>
   <div class="row2"><button id="ghelp" style="flex:1">사용법 보기</button><button id="gsum" style="flex:1">중점정리 보기</button></div>
  </div>
- <div id="tabs"><button data-p="txt" class="on">녹취록</button><button data-p="ol">개요</button><button data-p="hy">연구 문제·신언</button></div>
 </div>
 <main id="txt" class="pane show"></main>
 <main id="ol" class="pane"></main>
 <main id="day" class="pane"><div id="dchips"></div><div id="dbody"></div></main>
 <main id="hy" class="pane"></main>
 <button id="fab">▶ 현재 위치</button>
-<div id="ttsbar"><div class="r1"><span>🔊</span><b id="ttsl">읽는 중</b><button id="ttsx" aria-label="읽기 끝">✕</button></div><div class="r2"><button id="ttsb" aria-label="이전 문장">⏮</button><button id="ttsp">❚❚</button><button id="ttsn" aria-label="다음 문장">⏭</button><span class="rt"><button id="ttsm">−</button><span id="ttsr">1.0×</span><button id="ttsu">+</button></span></div></div>
-<div id="selbar"><span id="selinfo"></span><button class="go" id="selcopy">복사</button><button class="go" id="selshare">글 공유</button><button class="go" id="selaudio">음성</button><button class="go" id="selbm">⭐북마크</button><button class="go" id="selcard">🖼카드</button><button class="go" id="selspk">🔊듣기</button><button id="selall">재생까지</button><button id="selx">취소</button></div>
+<div id="ttsbar"><button id="ttsb" aria-label="이전 문장">⏮︎</button><button id="ttsp" aria-label="멈춤 · 이어 듣기">❚❚</button><button id="ttsn" aria-label="다음 문장">⏭︎</button><b id="ttsl"></b><span class="rt"><button id="ttsm" aria-label="낭독 느리게">−</button><span id="ttsr">1.0×</span><button id="ttsu" aria-label="낭독 빠르게">+</button></span><button id="ttsx" aria-label="읽기 끝">✕</button></div>
+<div id="selbar"><span id="selinfo"></span><button class="go" id="selcopy">복사</button><button class="go" id="selshare">공유</button><button class="go" id="selaudio">음성</button><button class="go" id="selbm">북마크</button><button class="go" id="selcard">카드</button><button class="go" id="selspk">듣기</button><button id="selall">재생까지</button><button id="selx" aria-label="취소">✕</button></div>
 <div id="sum" class="sheet"><div class="sbox" id="sbox"></div></div>
 <div id="bm" class="sheet"><div class="sbox" id="bmbox"></div></div>
 <div id="card" class="sheet"><div class="sbox" id="cbox"></div></div>
@@ -2872,9 +2959,9 @@ function addBlk(pane,el,text,time,label,opt){opt=opt||{};const list=PANES[pane];
  return b;}
 function selRange(){return [Math.min(selA,selB),Math.max(selA,selB)];}
 function paintSel(){const [x,y]=selRange();Object.keys(PANES).forEach(p=>PANES[p].forEach((b,k)=>b.el.classList.toggle('sel',selMode&&p===selPane&&k>=x&&k<=y)));
- $('selinfo').textContent=(y-x+1)+'개 선택';
+ $('selinfo').textContent=(y-x+1)+'개';
  const L=PANES[selPane];const timed=L[x]&&L[x].time!=null;
- $('selaudio').style.display=timed?'':'none';$('selall').style.display=selPane==='txt'?'':'none';}
+ $('selaudio').style.display=timed?'':'none';$('selall').style.display=selPane==='txt'?'':'none';$('selspk').style.display=selPane==='day'?'':'none';}
 function startSel(p,i){try{getSelection().removeAllRanges()}catch(e){}selMode=true;selPane=p;selA=selB=i;document.body.classList.add('selmode');$('fab').style.display='none';paintSel();}
 function endSel(){selMode=false;document.body.classList.remove('selmode');Object.values(PANES).forEach(L=>L.forEach(b=>b.el.classList.remove('sel')));}
 function selText(withSrc){const [x,y]=selRange();const L=PANES[selPane];let s='';for(let k=x;k<=y;k++){if(k>x)s+=(L[k].para!=null&&L[k].para===L[k-1].para)?' ':'\n\n';s+=L[k].t;}
@@ -2931,11 +3018,11 @@ function ttsOl(i){ttsPane='ol';ttsTitle='개요';ttsQ=PANES.ol.map((b,k)=>k).fil
 function ttsSection(lab){ttsPane='day';ttsTitle=lab;ttsLabelSet([lab]);ttsGo(0);}
 function ttsGo(i){if(!HASDA){toast('이 파일에는 매일 말씀 음성이 없습니다');return;}
  if(!ttsQ.length){toast('읽을 내용이 없습니다');return;}
- if(!a.paused)a.pause();ttsOn=true;ttsPaused=false;$('ttsbar').classList.add('on');document.body.classList.add('ttson');ttsSpeak(i);}
+ if(!a.paused)a.pause();ttsOn=true;ttsPaused=false;$('ttsbar').classList.add('on');document.body.classList.add('ttson');barMode();ttsSpeak(i);}
 function ttsMark(){Object.values(PANES).forEach(L=>L.forEach(b=>b.el.classList.remove('tts')));}
 function ttsShow(){ttsMark();const b=ttsSrc()[ttsQ[ttsI]];if(!b)return;b.el.classList.add('tts');
  try{b.el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
- $('ttsl').textContent=ttsTitle+' · '+(ttsI+1)+'/'+ttsQ.length;}
+ $('ttsl').textContent=(ttsI+1)+'/'+ttsQ.length;$('ttsl').title=ttsTitle;}
 function ttsSpeak(i){ttsI=Math.max(0,Math.min(i,ttsQ.length-1));const T=ttsT(ttsI);if(!T)return ttsStop();
  ttsShow();ttsPaused=false;$('ttsp').textContent='❚❚';
  try{da.currentTime=T[0]}catch(e){}da.playbackRate=ttsRate;const pr=da.play();if(pr&&pr.catch)pr.catch(()=>{});}
@@ -2945,7 +3032,7 @@ da.addEventListener('timeupdate',()=>{if(!ttsOn||ttsPaused)return;const T=ttsT(t
   else{ttsStop();toast('다 읽었습니다');}}});
 da.addEventListener('ended',()=>{if(ttsOn)ttsStop();});
 function ttsPause(){if(!ttsOn)return;if(ttsPaused){ttsPaused=false;da.playbackRate=ttsRate;da.play();$('ttsp').textContent='❚❚';}else{ttsPaused=true;da.pause();$('ttsp').textContent='▶';}}
-function ttsStop(){ttsOn=false;ttsPaused=false;try{da.pause()}catch(e){}ttsMark();$('ttsbar').classList.remove('on');document.body.classList.remove('ttson');ttsPane='day';}
+function ttsStop(){ttsOn=false;ttsPaused=false;try{da.pause()}catch(e){}ttsMark();$('ttsbar').classList.remove('on');document.body.classList.remove('ttson');ttsPane='day';if(typeof barMode==='function')barMode();}
 function ttsSetRate(d){ttsRate=Math.round(Math.min(2,Math.max(0.6,ttsRate+d))*10)/10;LS.set('ttsRate',ttsRate);$('ttsr').textContent=ttsRate.toFixed(1)+'×';da.playbackRate=ttsRate;}
 function renderDay(di){const D=DAYS[di];if(!D)return;LS.set('day',di);curDayIdx=di;
  [...$('dchips').children].forEach((b,k)=>b.classList.toggle('on',k===di));
@@ -3002,9 +3089,9 @@ function renderDay(di){const D=DAYS[di];if(!D)return;LS.set('day',di);curDayIdx=
 const scrollPos={};
 function showTab(p){if(p===cur)return;if(selMode)endSel();clearMarks();$('q').value='';$('qc').textContent='';
  scrollPos[cur]=scrollY;cur=p;document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('show',e.id===p));
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
- buildNav();scrollTo({top:scrollPos[p]||0});$('fab').style.display='none';LS.set('tab',p);}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.p));
+ document.querySelectorAll('#tabs button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ buildNav();scrollTo({top:scrollPos[p]||0});$('fab').style.display='none';LS.set('tab',p);if(typeof barMode==='function')barMode();}
+document.querySelectorAll('#tabs button[data-p]').forEach(b=>b.onclick=()=>showTab(b.dataset.p));
 
 // ---------- 목차(로마숫자) ----------
 function barH(){return $('bar').offsetHeight}
@@ -3066,7 +3153,7 @@ const skip=d=>{a.currentTime=Math.min(a.duration||1e9,Math.max(0,a.currentTime+d
 $('b10').onclick=()=>skip(-10);$('f10').onclick=()=>skip(10);$('b5').onclick=()=>skip(-5);$('f5').onclick=()=>skip(5);
 $('seek').addEventListener('input',e=>{seeking=true;$('cur').textContent=fmt(e.target.value/1000*a.duration);});
 $('seek').addEventListener('change',e=>{a.currentTime=e.target.value/1000*a.duration;seeking=false;userT=0;});
-function setRate(v){v=Math.round(Math.min(1.5,Math.max(1,v))*20)/20;a.playbackRate=v;$('rate').value=v;$('rv').textContent=v.toFixed(2)+'×';LS.set('rate',v);}
+function setRate(v){v=Math.round(Math.min(1.5,Math.max(1,v))*20)/20;a.playbackRate=v;$('rate').value=v;$('rv').textContent=v.toFixed(2)+'×';$('rchip').textContent=(Math.round(v*100)%10?v.toFixed(2):v.toFixed(1))+'×';LS.set('rate',v);}
 $('rate').addEventListener('input',e=>setRate(+e.target.value));
 $('slow').onclick=()=>setRate(a.playbackRate-0.05);$('fast').onclick=()=>setRate(a.playbackRate+0.05);$('rate1').onclick=()=>setRate(1);
 let fs=17;function setFs(v){fs=Math.min(30,Math.max(13,v));document.documentElement.style.setProperty('--fs',fs+'px');LS.set('fs',fs);}
@@ -3087,7 +3174,9 @@ $('thb').onclick=()=>{const i=TH_ORDER.indexOf(curTheme);setTheme(TH_ORDER[(i+1)
 $('thbar').addEventListener('click',e=>{const b=e.target.closest('button[data-th]');if(b)setTheme(b.dataset.th);});
 setTheme(curTheme,true);
 $('fplus').onclick=()=>setFs(fs+1);$('fminus').onclick=()=>setFs(fs-1);
-$('tog').onclick=()=>$('bar').classList.toggle('open');
+$('tog').onclick=$('rchip').onclick=()=>$('bar').classList.toggle('open');
+function barMode(){document.body.classList.toggle('noplay',a.paused&&(ttsOn||cur==='day'||cur==='hy'));}
+a.addEventListener('play',barMode);a.addEventListener('pause',barMode);barMode();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selMode){endSel();return}
  if(e.target.tagName==='TEXTAREA'||(e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&e.target.type!=='range'))return;
  if(e.code==='Space'){e.preventDefault();a.paused?a.play():a.pause();}
@@ -3639,33 +3728,28 @@ $('gbox').innerHTML=`<h2>사용법</h2>
 <li><span class="k">정리 복사</span> / <span class="k">정리 공유</span>로 카톡 등에 보낼 수 있습니다</li></ul>
 <h3>▶ 듣기</h3><ul>
 <li><span class="k">⟲10</span> <span class="k">10⟳</span> 10초 이동, 막대를 밀어 위치 이동</li>
-<li>속도 <span class="k">−</span> <span class="k">+</span> 또는 슬라이더: <b>1.0~1.5배</b>, 0.05씩</li>
+<li>속도: 맨 위 <span class="k">1.0×</span>를 누르면 <span class="k">−</span> <span class="k">+</span>와 막대가 열립니다. <b>1.0~1.5배</b>, 0.05씩</li>
+<li>연구 문제·신언 탭에서는 화면을 넓게 쓰려고 재생 줄을 접습니다. <span class="k">☰</span>를 누르면 다시 보입니다</li>
 <li>문단을 <b>짧게 누르면</b> 그 문단부터 재생(녹취록·개요)</li>
 <li>손으로 넘기면 6초간 따라가기를 멈춥니다. 놓쳤으면 <span class="k">▶ 현재 위치</span></li>
 <li>화면을 꺼도 재생되고, 잠금화면·이어폰으로 재생/정지·10초 이동이 됩니다</li></ul>
 <h3>📋 원하는 부분 복사 · 카톡 공유 (모든 탭)</h3><ul>
 <li>복사할 문단을 <b>길게 누르면</b> 선택 모드(파란색)</li>
 <li>끝 문단을 <b>짧게 누르면</b> 거기까지 이어서 선택</li>
-<li>아래 바: <span class="k">복사</span> · <span class="k">글 공유</span>(카톡 등) · <span class="k">음성</span>(녹음 부분만 잘라 mp3로 보내기, 녹취록·개요) · <span class="k">재생까지</span>(녹취록) · <span class="k">취소</span></li>
+<li>아래 바: <span class="k">복사</span> · <span class="k">공유</span>(카톡 등) · <span class="k">음성</span>(녹음 부분만 잘라 mp3로 보내기, 녹취록·개요) · <span class="k">재생까지</span>(녹취록) · <span class="k">✕</span> 취소</li>
 
 
 <li>공유 글 끝에 출처가 붙습니다. ☰에서 끌 수 있습니다. 공유창이 안 열리면 자동 복사되니 붙여넣기 하세요</li></ul>
 <h3>⭐ 북마크와 메모</h3><ul>
-<li>문단을 길게 눌러 선택하고 <span class="k">⭐북마크</span>를 누르면 저장되고 목록이 열립니다. 저장한 부분에는 <b>노란 밑줄</b>이 생깁니다</li>
+<li>문단을 길게 눌러 선택하고 <span class="k">북마크</span>를 누르면 저장되고 목록이 열립니다. 저장한 부분에는 <b>노란 밑줄</b>이 생깁니다</li>
 <li>목록(☰ → <span class="k">내 북마크</span>)에서 메모를 적으면 자동 저장됩니다. 항목마다 <span class="k">이동</span> <span class="k">복사</span> <span class="k">공유</span> <span class="k">🖼카드</span> <span class="k">삭제</span>가 있고, 맨 아래에서 <b>전체 복사·공유</b>(메모 포함)를 할 수 있습니다</li>
 <li>북마크와 메모는 이 폰에만 저장됩니다</li></ul>
 <h3>😴 수면 타이머</h3><ul>
 <li>☰ → 수면 타이머: <span class="k">15분</span> <span class="k">30분</span> <span class="k">45분</span> <span class="k">60분</span> 뒤, 또는 <span class="k">대지 끝</span>(지금 듣는 대지가 끝날 때)에 자동으로 멈춥니다</li>
-<li>켜 두면 속도 줄 오른쪽에 <span class="k">😴 남은 시간</span>이 보이고, 누르면 도구가 열려 <span class="k">해제</span>할 수 있습니다</li></ul>
+<li>켜 두면 ☰ 안 속도 줄 오른쪽에 <span class="k">😴 남은 시간</span>이 보이고, 누르면 도구가 열려 <span class="k">해제</span>할 수 있습니다</li></ul>
 <h3>🖼 카드 이미지</h3><ul>
-<li>선택 바의 <span class="k">🖼카드</span>, 북마크의 <span class="k">🖼카드</span>, 중점정리의 <span class="k">핵심을 카드 이미지로</span>를 누르면 그림 카드가 만들어집니다</li>
+<li>선택 바의 <span class="k">카드</span>, 북마크의 <span class="k">🖼카드</span>, 중점정리의 <span class="k">핵심을 카드 이미지로</span>를 누르면 그림 카드가 만들어집니다</li>
 <li>색(크림·밤하늘·새벽)을 고르고 <span class="k">공유</span>로 카톡에 그림으로 보내거나 <span class="k">저장</span>합니다. 출처와 시간이 들어가고, 북마크에서 만들면 내 메모도 같이 들어갑니다</li></ul>
-<h3>🔊 매일 말씀 듣기 (매일 탭)</h3><ul>
-<li>매일 탭 맨 위 <span class="k">🔊 이 날 말씀 소리 내어 듣기</span>를 누르면 개요 → 암송 구절 → 아침의 누림 → 오늘의 읽을 말씀을 차례로 들려줍니다. 각 제목 옆 <span class="k">🔊</span>은 그 부분만 들려줍니다</li>
-<li>듣는 문장이 노랗게 표시되고 화면이 따라갑니다. 듣는 중에 다른 문장을 누르면 거기서부터 들려줍니다</li>
-<li>아래 막대에서 <span class="k">❚❚</span> 멈춤, <span class="k">⏮ ⏭</span> 이전·다음 문장, <span class="k">− +</span> 속도, <span class="k">✕</span> 끝내기</li>
-<li>길게 눌러 선택한 뒤 <span class="k">🔊듣기</span>를 누르면 고른 문장만 들려줍니다</li>
-<li>이 음성은 낭독용으로 따로 만든 음성입니다. 설교 녹음을 재생하면 매일 말씀 듣기는 멈춥니다</li></ul>
 <h3>☰ 도구</h3><ul>
 <li>목차 Ⅰ~Ⅵ 바로가기(녹취록·개요), 단어 검색(지금 보는 탭에서), 글자 크기, 자동 스크롤, 5초 이동</li></ul>
 <h3>그 밖에</h3><ul>
